@@ -1,0 +1,245 @@
+:root {
+  --mushaf-bg: #fbf6e8;
+  --mushaf-border: #e7dcc0;
+  --emerald-main: #059669;
+  --emerald-dark: #047857;
+  --tile-bg: #fdf7e7;
+  --tile-border: #d9c89e;
+  --gold-bg: #fef3c7;
+  --gold-border: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 48%, #dcfce7 100%);
+  color: #1e293b;
+  user-select: none;
+}
+
+.font-display {
+  font-family: 'Fredoka', sans-serif;
+}
+
+.font-arabic {
+  font-family: 'Amiri', serif;
+  line-height: 1.65;
+}
+
+/* Latar belakang langit, awan & bukit lembut */
+.sky-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  filter: blur(1px);
+  animation: floatCloud linear infinite;
+}
+
+@keyframes floatCloud {
+  0% { transform: translateX(-15vw); }
+  100% { transform: translateX(115vw); }
+}
+
+/* Kartu Mushaf Krem */
+.mushaf-card {
+  background: var(--mushaf-bg);
+  border: 2px solid var(--mushaf-border);
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Pita Header Hijau Zamrud */
+.mushaf-ribbon {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
+}
+
+/* Tombol Kata Taktil 3D */
+.word-tile {
+  background: var(--tile-bg);
+  border: 2px solid var(--tile-border);
+  border-bottom-width: 5px;
+  transition: transform 0.12s ease, border-bottom-width 0.12s ease, opacity 0.25s ease, background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.word-tile:hover:not(:disabled) {
+  background: #fffbeb;
+  border-color: #cbd5e1;
+  border-bottom-color: #b49a67;
+}
+
+.word-tile:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+.word-tile.used {
+  opacity: 0.22;
+  pointer-events: none;
+  transform: scale(0.94);
+  border-bottom-width: 2px;
+}
+
+.word-tile.wrong-shake {
+  animation: shakeRed 0.42s ease;
+  background: #fee2e2 !important;
+  border-color: #ef4444 !important;
+  color: #b91c1c !important;
+}
+
+@keyframes shakeRed {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+/* Slot Kata di Lembar Bacaan */
+.slot-box {
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.slot-active {
+  background: var(--gold-bg);
+  border: 2px solid var(--gold-border);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+  animation: pulseGold 1.6s ease-in-out infinite;
+}
+
+@keyframes pulseGold {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18); }
+  50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.34); }
+}
+
+.slot-filled-pop {
+  animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.75); opacity: 0.4; }
+  70% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.slot-shadow-text {
+  opacity: 0.28;
+  filter: grayscale(0.4);
+}
+
+.slot-blank {
+  border: 2px dashed #cbd5e1;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* Badge Combo Melayang */
+.combo-float {
+  animation: comboPop 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes comboPop {
+  0% { opacity: 0; transform: translate(-50%, 12px) scale(0.6); }
+  22% { opacity: 1; transform: translate(-50%, -8px) scale(1.12); }
+  75% { opacity: 1; transform: translate(-50%, -18px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -32px) scale(0.92); }
+}
+
+/* Sorotan kata baru di kotak arti */
+.highlight-new {
+  background: #d1fae5;
+  color: #065f46;
+  border-radius: 6px;
+  padding: 0 4px;
+  animation: fadeHighlight 1.2s ease forwards;
+}
+
+@keyframes fadeHighlight {
+  0% { background: #a7f3d0; }
+  100% { background: transparent; }
+}
+
+/* Tombol Utama 3D */
+.btn-3d-emerald {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+  border-bottom: 4px solid #047857;
+  transition: transform 0.1s ease, border-bottom-width 0.1s ease;
+}
+.btn-3d-emerald:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.btn-3d-amber {
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+  border-bottom: 4px solid #d97706;
+  transition: transform 0.1s ease, border-bottom-width 0.1s ease;
+}
+.btn-3d-amber:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* Scrollbar halus */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 999px;
+}
+
+/* Tab Kategori Menu */
+.cat-tab {
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.cat-tab-active {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border-color: #059669;
+  box-shadow: 0 3px 8px rgba(5, 150, 105, 0.25);
+}
+
+/* Baris aktif pada mushaf panjang */
+.line-box-active {
+  background: rgba(254, 243, 199, 0.35);
+  border: 1.5px solid rgba(245, 158, 11, 0.35);
+  border-radius: 1.15rem;
+  padding: 0.65rem 0.5rem;
+}
+.line-box-done {
+  opacity: 0.88;
+}
+.line-box-upcoming {
+  opacity: 0.55;
+}
+
+/* Sorotan kartu baris saat Warm-Up Loop aktif */
+.warmup-playing {
+  border-color: #10b981 !important;
+  background-color: #ecfdf5 !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+/* Pilihan warna & aksesori avatar */
+.avatar-swatch-active {
+  outline: 3px solid #059669;
+  outline-offset: 2px;
+  transform: scale(1.1);
+}
